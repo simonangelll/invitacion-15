@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Invitación de 15 Años</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            color: #333;
+            text-align: center;
+            margin: 0;
+            padding: 20px;
+            position: relative;
+            overflow: hidden;
+        }
+        #background-carousel {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            background-size: cover;
+            background-position: center;
+            transition: background-image 1s ease-in-out;
+        }
+        #login {
+            display: block;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(255, 255, 255, 0.9);
+            z-index: 10;
+            padding: 20px;
+        }
+        #main-content {
+            display: none;
+            position: relative;
+            z-index: 1;
+        }
+        input[type="password"] {
+            padding: 10px;
+            font-size: 16px;
+            margin: 10px;
+        }
+        button {
+            padding: 10px 20px;
+            background: #ff69b4;
+            color: white;
+            border: none;
+            cursor: pointer;
+            font-size: 16px;
+        }
+        button:hover {
+            background: #ff1493;
+        }
+        .section {
+            margin: 20px auto;
+            max-width: 800px;
+            background: rgba(255, 255, 255, 0.9);
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+        img {
+            max-width: 100%;
+            height: auto;
+            border-radius: 10px;
+        }
+        iframe {
+            width: 100%;
+            height: 400px;
+            border: none;
+        }
+    </style>
+</head>
+<body>
+    <div id="background-carousel"></div>
+
+    <div id="login">
+        <h1>Invitación Especial</h1>
+        <p>Ingresa la contraseña para acceder:</p>
+        <input type="password" id="password" placeholder="Contraseña">
+        <button onclick="checkPassword()">Ingresar</button>
+        <p id="error" style="color: red; display: none;">Contraseña incorrecta. Inténtalo de nuevo.</p>
+    </div>
+
+    <div id="main-content">
+        <div class="section">
+            <h1>¡Feliz Cumpleaños! Invitación a mis 15 Años</h1>
+            <p>¡Hola! Te invito a celebrar conmigo este día tan especial. Fecha: [Inserta fecha]. Lugar: [Inserta lugar]. ¡No faltes!</p>
+        </div>
+
+        <div class="section">
+            <h2>Imágenes del Evento</h2>
+            <img src="https://via.placeholder.com/400x300?text=Imagen+1" alt="Imagen 1">
+            <img src="https://via.placeholder.com/400x300?text=Imagen+2" alt="Imagen 2">
+        </div>
+
+        <div class="section">
+            <h2>Video Especial</h2>
+            <iframe src="https://www.youtube.com/embed/dQw4w9WgXcQ" allowfullscreen></iframe>
+        </div>
+    </div>
+
+    <script>
+        // Array de imágenes para el carrusel de fondo (agrega tus propias URLs aquí)
+        const backgroundImages = [
+            'https://images.unsplash.com/photo-1530103862676-de8c9debad1d?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80', // Ejemplo: fiesta de cumpleaños
+            'https://images.unsplash.com/photo-1464366400600-7168b8af9bc3?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80', // Otro ejemplo
+            'https://images.unsplash.com/photo-1511285560929-80b456fea0bc?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80'  // Otro más
+        ];
+
+        let currentImageIndex = 0;
+        const carouselElement = document.getElementById('background-carousel');
+
+        function changeBackground() {
+            carouselElement.style.backgroundImage = `url(${backgroundImages[currentImageIndex]})`;
+            currentImageIndex = (currentImageIndex + 1) % backgroundImages.length;
+        }
+
+        // Cambiar imagen cada 5 segundos
+        setInterval(changeBackground, 5000);
+        changeBackground(); // Iniciar con la primera imagen
+
+        function checkPassword() {
+            const password = document.getElementById('password').value;
+            if (password === 'DANY15') {
+                document.getElementById('login').style.display = 'none';
+                document.getElementById('main-content').style.display = 'block';
+            } else {
+                document.getElementById('error').style.display = 'block';
+            }
+        }
+    </script>
+</body>
+</html>
